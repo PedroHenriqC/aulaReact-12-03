@@ -13,10 +13,14 @@ export function Sidebar() {
   const { profile, signOut, isAdmin } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogout = async () => {
-    await signOut();
-    navigate('/login');
-  };
+ const handleLogout = async () => {
+   try {
+     await signOut();
+     navigate("/login");
+   } catch (error) {
+     console.error(error);
+   }
+ };
 
   const menuItems = [
     { title: 'Dashboard', path: '/', icon: <LayoutDashboard size={20} /> },
